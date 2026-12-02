@@ -1,16 +1,16 @@
 {
   "name": "agentteams-matrix",
   "version": "0.1.0",
-  "commit": "85e625752a28ffaf0ac17941aadfc55e02bbe05b",
-  "files": 38,
+  "commit": "46b4aabd3f1030b21db10a7f9c3e1b646a9c9c6c",
+  "files": 24,
   "artifacts": [
     {
       "name": "agentteams-matrix-channel-0.1.0.zip",
-      "sha256": "1be232c13639801e011273197393e2d9780253dc3265cba03bd7b0611984ba83"
+      "sha256": "8ce76d57a71d41d6ec6b5eb06b94c898c2cba70a930960309391292609f9ecc0"
     },
     {
       "name": "agentteams-matrix.tar.gz",
-      "sha256": "a11c2e2b7cc4a7836607bd8d93d8a22208c127994861329c72262fe319c6cdbf"
+      "sha256": "5a4aaa749e2ee9f646a0aece2bb9735ef946dce5892e3b5fdb421397c7f53038"
     }
   ],
   "requires": {
