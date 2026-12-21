@@ -8,7 +8,7 @@
 
 **stable 新增（2026-11-08）：`qwenpaw-qwencode-bridge` 0.3.0** —— 来自上游 `agentscope-ai/AgentTeams#1411` 合并提交 `c31dc45df`（`plugins/qwen-code-bridge`），**版本取上游清单 0.3.0，不做发布侧篡改**。产物 `qwenpaw-qwencode-bridge-0.3.0.zip`（34 文件，根 `qwen-code-bridge/`，已排除 tests/pycache/web-shell-dist），`pluginId=qwen-code-bridge`，模块文档见 `releases/qwenpaw-qwencode-bridge/README.md`。alpha/beta 通道已开同模块（`latest: null`），后续版本直接落位即可。
 
-**当前 alpha 暂存（2026-11-08）**：`teamharness` 与 `agentteams-matrix` 均为 `0.1.1-alpha.2`（`teamharness-qwenpaw-0.1.1-alpha.2.zip` / `teamharness.tar.gz`；`agentteams-matrix-channel-0.1.1-alpha.2.zip` / `agentteams-matrix.tar.gz`），条目在 `releases/alpha/channels.json`（`kind=bundle` + `pluginId=agentteams-matrix-channel`，`requires` / `commit` / `published_at` / `deprecated` 齐备）。
+**当前 alpha（2026-12-21 重发）：`teamharness` 0.1.1-alpha.3**（`teamharness-qwenpaw-0.1.1-alpha.3.zip` / `teamharness-qwenpaw.zip` / `teamharness.tar.gz`；来自 main-based 0.1.1 栈 #1520→#1506→#1507，commit `37ae82937`；首次发布后的同版本重发，详见下方安装节）。`agentteams-matrix` 最近 alpha 仍为 `0.1.1-alpha.2`；`teamharness` 0.1.1-alpha.2 保留用于回滚。
 
 它不是构建目录：产物由上游仓库（AgentTeams 的发布 workflow）构建，本目录只承载**可下载的副本 + 索引**。**不做自动同步**；索引由发布操作/人工提交，前端按 channel 检查更新。
 
@@ -98,42 +98,58 @@ releases/
 
 `tools/sync_beta.py` 是 **beta-only 的旧助手**（只处理 `-beta.N`，写 `releases/beta/channels.json`），不属于运行时/自动更新流程；alpha/stable 不要依赖它。本仓库不使用 GitHub Actions 自动同步。
 
-## 下载与安装：0.1.1-alpha.2（alpha 通道）
+## 下载与安装：0.1.1-alpha.3（alpha 通道，2026-12-21 重发）
 
-本 alpha 通道提供已验收的 TeamHarness/Matrix 版本，可直接从本仓库下载安装；正式版本仍以 stable 通道为准。
+本 alpha 通道提供 main-based TeamHarness 0.1.1 栈（#1520 → #1506 → #1507）的 0.1.1-alpha.3 预发布包，可直接从本仓库下载安装；正式版本仍以 stable/beta 通道为准。`0.1.1-alpha.2` 保持在通道内用于回滚。
 
-### 1. 选件
+> 本版为**同版本重发**：首次发布（17:40Z）的包内含开发期内部引用；本次重发使用清理后的公开树重建，sha256 与 `commit` 均已更新。已下载旧包的用户请按本页重新下载并按新 sha256 校验。
 
-| 装什么 | 下载路径（`releases/<module>/0.1.1-alpha.2/`） |
-|---|---|
-| TeamHarness 整包 | `teamharness.tar.gz`（含 `scripts/install.sh`、`mcp/`、`contracts/`、各运行时适配器） |
-| TeamHarness 单插件包（QwenPaw） | `teamharness-qwenpaw-0.1.1-alpha.2.zip` |
-| AgentTeams Matrix 整包 | `agentteams-matrix.tar.gz`（含 `scripts/install.sh`、`core/`、`contracts`、三适配器） |
-| AgentTeams Matrix 单插件包（QwenPaw channel） | `agentteams-matrix-channel-0.1.1-alpha.2.zip` |
+### 1. 选件（`releases/teamharness/0.1.1-alpha.3/`）
+
+| 装什么 | 产物 | 说明 |
+|---|---|---|
+| QwenPaw 单插件包 | `teamharness-qwenpaw-0.1.1-alpha.3.zip` | 推荐；含 `plugin.json`、`plugin.py`、`task_trace.py` 与 TeamHarness 运行时 |
+| QwenPaw 稳定名副本 | `teamharness-qwenpaw.zip` | 与上一行字节相同，便于脚本固定文件名 |
+| runtime-neutral bundle | `teamharness.tar.gz` | 74 文件；不再包含 `scripts/install.sh` 与 QwenPaw adapter（adapter 已迁至 Harness 仓） |
 
 ### 2. 校验
 
-`sha256sums.txt` 列出该版本**全部**产物；只下载其中一个时，按行校验：
+`sha256sums.txt` 列出该版本**全部**产物；安装前务必校验：
 
 ```bash
-grep ' teamharness.tar.gz$' sha256sums.txt | sha256sum -c
+sha256sum -c sha256sums.txt
 ```
 
-### 3. 安装（QwenPaw 为例）
+### 3. 安装（QwenPaw worker）
 
 ```bash
-tar xzf teamharness.tar.gz
-QWENPAW_WORKING_DIR="${QWENPAW_WORKING_DIR:-$HOME/.qwenpaw}" bash scripts/install.sh --adapter qwenpaw
-# agentteams-matrix 同理：tar xzf agentteams-matrix.tar.gz && bash scripts/install.sh --adapter qwenpaw
+BASE=https://raw.githubusercontent.com/LUOSENGWA/millforge/main/releases/teamharness/0.1.1-alpha.3
+curl -fLO "$BASE/teamharness-qwenpaw-0.1.1-alpha.3.zip" -O "$BASE/sha256sums.txt"
+sha256sum -c sha256sums.txt
+unzip teamharness-qwenpaw-0.1.1-alpha.3.zip -d /tmp/teamharness-pkg
+qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-alpha.3
 ```
 
-重跑安装是幂等的（按内容哈希只改变化文件）；卸载用同目录 `scripts/uninstall.sh`。
+- zip 顶层为 `teamharness-qwenpaw-0.1.1-alpha.3/` 目录；`qwenpaw plugin install` 需要**解压后的目录**，直接对 zip 执行会报 `plugin.json not found`。
+- 已有热更新脚本的 worker 可直接：`qwenpaw-teamharness-plugin-reload.sh --package <zip> --use-qwenpaw`（脚本会解压、安装并触发 `/api/teamharness/sync`）。
+- QwenPaw 正在运行时 `plugin install` 会热加载；未运行时下次启动加载。
+- `teamharness.tar.gz` 是 runtime-neutral bundle，**不能**再按旧 alpha.2 方式 `bash scripts/install.sh --adapter qwenpaw` 安装（新包无该脚本）。
 
-### 4. 自动更新路径（集群内 worker）
+### 4. 来源与验证
 
-后端 module-update 读 `releases/<channel>/channels.json`：`agentteams-matrix` 条目带 `kind=bundle` + `pluginId=agentteams-matrix-channel`，版本条目含 `artifacts`（name/sha256）、`requires`、`commit`、`published_at`、`deprecated`。
+- 插件树 commit：`37ae82937f58b8c0f0266660cc9fe946a1c4a0d8`（AgentTeams main + #1520 → #1506 → #1507，含 `0.1.1-alpha.3` 版本 bump 与公开文本清理）。
+- `teamharness.tar.gz`：上游 `build-plugin` workflow run `50864115585` 构建（74 files）。
+- `teamharness-qwenpaw-*.zip`：同一插件树 + AgentTeams 固定 qwenpaw adapter（`0755be75de8eeed6535148aeb6f735f26a38e40f`，与基线 0.1.0 包同 adapter）通过 `build-qwenpaw-plugin.rb` 构建并校验。
+- 已在 Mac 基线镜像（QwenPaw 2.2.2.post1 / TeamHarness 0.1.0）临时容器验证：`qwenpaw plugin validate`、loader smoke（loaded/enabled）、`qwenpaw plugin install` 与 reload 脚本均通过，版本 `0.1.1-alpha.3`。
+- `release-manifest.json` 记录 commit 与全部产物 sha256；`releases/alpha/channels.json` 的 `latest=0.1.1-alpha.3`。
 
-### 5. 已知限制
+### 5. 自动更新路径（集群内 worker）
+
+后端 module-update 读 `releases/<channel>/channels.json`；版本条目含 `artifacts`（name/sha256）、`requires`、`commit`、`published_at`、`deprecated`。本版 `requires` 为 `agentteams >=1.2.6 / contracts 1 / tool_schema 1`。
+
+### 6. 已知限制
 
 - alpha 是预发布：不建 GitHub Release，只提交索引与产物；`latest` 指本通道内最高版本。
-- `release-manifest.commit` 记录本版构建所用源码提交；产物完整性以 sha256 校验为准（同一 sha256 在 GitHub/GitCode 两个源出现即视为同一件）。
+- 目前仅 GitHub 侧已更新；GitCode 镜像待凭据同步。
+- 上游 `build-plugin` workflow 暂只产 `teamharness.tar.gz`；QwenPaw zip 暂按 pinned adapter 补构建，待上游打包 fallback 补齐后改为 workflow 直接产出。
+- `release-manifest.commit` 记录本版构建所用源码 commit；产物完整性以 sha256 校验为准。
