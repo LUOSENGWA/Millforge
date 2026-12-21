@@ -12,7 +12,7 @@
 
 它不是构建目录：产物由上游仓库（AgentTeams 的发布 workflow）构建，本目录只承载**可下载的副本 + 索引**。**不做自动同步**；索引由发布操作/人工提交，前端按 channel 检查更新。
 
-> 为什么放仓库内容而不是只依赖 GitHub Releases：普通 git 镜像（包括没有 release 镜像能力的 GitCode）只同步仓库内容。放这里，GitHub 与 GitCode 两侧都能用同一套 `raw` URL 拉取。
+> 为什么放仓库内容而不是只依赖 GitHub Releases：普通 git 镜像（包括没有 release 镜像能力的 GitCode）只同步仓库内容。放这里，GitHub raw 可直接下载；GitCode 镜像通过 `git clone`/`git fetch` 同步（实测 `raw.gitcode.com` 对部分产物路径会返回 403/404，直接下载请优先 GitHub raw，或 clone 后本地取包）。
 
 ## 布局
 
@@ -135,12 +135,26 @@ qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-al
 - QwenPaw 正在运行时 `plugin install` 会热加载；未运行时下次启动加载。
 - `teamharness.tar.gz` 是 runtime-neutral bundle，**不能**再按旧 alpha.2 方式 `bash scripts/install.sh --adapter qwenpaw` 安装（新包无该脚本）。
 
+#### 从 GitCode 镜像取包（可选）
+
+`raw.gitcode.com` 对部分文件会返回 403/404；GitCode 的 git 内容可用，clone 后本地取包：
+
+```bash
+rm -rf /tmp/millforge-th
+git clone --branch release/teamharness-0.1.1-alpha.3 --depth 1 https://gitcode.com/LUOSENGWA/Millforge.git /tmp/millforge-th
+cd /tmp/millforge-th/releases/teamharness/0.1.1-alpha.3
+sha256sum -c sha256sums.txt
+unzip teamharness-qwenpaw-0.1.1-alpha.3.zip -d /tmp/teamharness-pkg
+qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-alpha.3
+```
+
 ### 4. 来源与验证
 
 - 插件树 commit：`e73cb1d0ff139290cc2ae6e6f65fc75ef337d4bc`（AgentTeams current main `17f9571c6` + rebased #1520 → #1506 → #1507，含 `0.1.1-alpha.3` 版本 bump、公开文本清理与 #1984 的 prompt/gateway 变更）。
 - `teamharness.tar.gz`：上游 `build-plugin` workflow run `50869631752` 构建（74 files）。
 - `teamharness-qwenpaw-*.zip`：同一插件树 + AgentTeams 固定 qwenpaw adapter（`0755be75de8eeed6535148aeb6f735f26a38e40f`，与基线 0.1.0 包同 adapter）通过 `build-qwenpaw-plugin.rb` 构建并校验。
 - 已在 Mac 基线镜像（QwenPaw 2.2.2.post1 / TeamHarness 0.1.0）临时容器验证：`qwenpaw plugin validate`、loader smoke（loaded/enabled）、`qwenpaw plugin install` 与 reload 脚本均通过，版本 `0.1.1-alpha.3`。
+- GitCode 镜像：`git clone --branch release/teamharness-0.1.1-alpha.3 --depth 1` 的 HEAD = `7be5022`，clone 内 `sha256sum -c` 全 OK；用 clone 出的 zip 在运行中 QwenPaw 上复测 `0.1.0 → alpha.3` 热升级、sync 200、回滚 0.1.0 通过。
 - 并在**运行中的 QwenPaw 2.2.2.post1 实例**上验证：`0.1.0 → 0.1.1-alpha.3` 热升级（API hot-install + 零停机 workspace reload）、`/api/teamharness/sync` 返回 HTTP 200、以及回滚回 `0.1.0` 均成功（插件列表/已安装 `plugin.json` 版本均正确）。
 - `release-manifest.json` 记录 commit 与全部产物 sha256；`releases/alpha/channels.json` 的 `latest=0.1.1-alpha.3`。
 
@@ -151,6 +165,6 @@ qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-al
 ### 6. 已知限制
 
 - alpha 是预发布：不建 GitHub Release，只提交索引与产物；`latest` 指本通道内最高版本。
-- 目前仅 GitHub 侧已更新；GitCode 镜像待凭据同步。
+- GitHub 与 GitCode 的 release 分支均已同步到 `7be5022`；GitCode main 仍 `58498e1`（待 release 分支合入后再同步 main）。`raw.gitcode.com` 对部分文件不可用，优先 GitHub raw 或 git clone。
 - 上游 `build-plugin` workflow 暂只产 `teamharness.tar.gz`；QwenPaw zip 暂按 pinned adapter 补构建，待上游打包 fallback 补齐后改为 workflow 直接产出。
 - `release-manifest.commit` 记录本版构建所用源码 commit；产物完整性以 sha256 校验为准。
