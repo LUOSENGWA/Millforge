@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "channel": "alpha",
-  "updated_at": "2026-11-08T01:30:00Z",
+  "updated_at": "2026-12-21T17:40:00Z",
   "modules": {
     "teamharness": {
       "kind": "plugin",
-      "latest": "0.1.1-alpha.2",
+      "latest": "0.1.1-alpha.3",
       "versions": {
         "0.1.1-alpha.1": {
           "artifacts": [
@@ -53,6 +53,30 @@
           },
           "commit": "e996e6f0e8be233c47aaa8afffb4c57b23520b2c",
           "published_at": "2026-11-08T01:04:00Z",
+          "deprecated": false
+        },
+        "0.1.1-alpha.3": {
+          "artifacts": [
+            {
+              "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
+              "sha256": "ebaa850caa36a49cb233741d31a290a36b9eb87a1994d44c4883955ed82cd939"
+            },
+            {
+              "name": "teamharness-qwenpaw.zip",
+              "sha256": "ebaa850caa36a49cb233741d31a290a36b9eb87a1994d44c4883955ed82cd939"
+            },
+            {
+              "name": "teamharness.tar.gz",
+              "sha256": "7c9f3c24554aa4c7925464da2389ebeccd566696e8b7b75b990dbdd6c401d87f"
+            }
+          ],
+          "requires": {
+            "agentteams": ">=1.2.6",
+            "contracts": "1",
+            "tool_schema": "1"
+          },
+          "commit": "4f67731028137c87753cdd149c1b313856b15d36",
+          "published_at": "2026-12-21T17:40:00Z",
           "deprecated": false
         }
       }
