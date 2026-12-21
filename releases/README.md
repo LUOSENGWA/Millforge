@@ -102,7 +102,7 @@ releases/
 
 本 alpha 通道提供 main-based TeamHarness 0.1.1 栈（#1520 → #1506 → #1507）的 0.1.1-alpha.3 预发布包，可直接从本仓库下载安装；正式版本仍以 stable/beta 通道为准。`0.1.1-alpha.2` 保持在通道内用于回滚。
 
-> 本版为**同版本重发**：首次发布（17:40Z）的包内含开发期内部引用；本次重发使用清理后的公开树重建，sha256 与 `commit` 均已更新。已下载旧包的用户请按本页重新下载并按新 sha256 校验。
+> 本版为**同版本重发**：首次发布（17:40Z）的包内含开发期内部引用；随后用清理后的公开树重建（18:02Z），并再次将 TeamHarness stack rebase 到当前 main `17f9571c6` 后重建（18:30Z，含 #1984 的 prompt/gateway 变更）。`commit` 与 sha256 均已更新（zip `2fbf7832…`、tar `0772b6e2…`）。已下载旧包的用户请按本页重新下载并按新 sha256 校验。
 
 ### 1. 选件（`releases/teamharness/0.1.1-alpha.3/`）
 
@@ -137,8 +137,8 @@ qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-al
 
 ### 4. 来源与验证
 
-- 插件树 commit：`37ae82937f58b8c0f0266660cc9fe946a1c4a0d8`（AgentTeams main + #1520 → #1506 → #1507，含 `0.1.1-alpha.3` 版本 bump 与公开文本清理）。
-- `teamharness.tar.gz`：上游 `build-plugin` workflow run `50864115585` 构建（74 files）。
+- 插件树 commit：`e73cb1d0ff139290cc2ae6e6f65fc75ef337d4bc`（AgentTeams current main `17f9571c6` + rebased #1520 → #1506 → #1507，含 `0.1.1-alpha.3` 版本 bump、公开文本清理与 #1984 的 prompt/gateway 变更）。
+- `teamharness.tar.gz`：上游 `build-plugin` workflow run `50869631752` 构建（74 files）。
 - `teamharness-qwenpaw-*.zip`：同一插件树 + AgentTeams 固定 qwenpaw adapter（`0755be75de8eeed6535148aeb6f735f26a38e40f`，与基线 0.1.0 包同 adapter）通过 `build-qwenpaw-plugin.rb` 构建并校验。
 - 已在 Mac 基线镜像（QwenPaw 2.2.2.post1 / TeamHarness 0.1.0）临时容器验证：`qwenpaw plugin validate`、loader smoke（loaded/enabled）、`qwenpaw plugin install` 与 reload 脚本均通过，版本 `0.1.1-alpha.3`。
 - 并在**运行中的 QwenPaw 2.2.2.post1 实例**上验证：`0.1.0 → 0.1.1-alpha.3` 热升级（API hot-install + 零停机 workspace reload）、`/api/teamharness/sync` 返回 HTTP 200、以及回滚回 `0.1.0` 均成功（插件列表/已安装 `plugin.json` 版本均正确）。
