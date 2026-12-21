@@ -141,6 +141,7 @@ qwenpaw plugin install --force /tmp/teamharness-pkg/teamharness-qwenpaw-0.1.1-al
 - `teamharness.tar.gz`：上游 `build-plugin` workflow run `50864115585` 构建（74 files）。
 - `teamharness-qwenpaw-*.zip`：同一插件树 + AgentTeams 固定 qwenpaw adapter（`0755be75de8eeed6535148aeb6f735f26a38e40f`，与基线 0.1.0 包同 adapter）通过 `build-qwenpaw-plugin.rb` 构建并校验。
 - 已在 Mac 基线镜像（QwenPaw 2.2.2.post1 / TeamHarness 0.1.0）临时容器验证：`qwenpaw plugin validate`、loader smoke（loaded/enabled）、`qwenpaw plugin install` 与 reload 脚本均通过，版本 `0.1.1-alpha.3`。
+- 并在**运行中的 QwenPaw 2.2.2.post1 实例**上验证：`0.1.0 → 0.1.1-alpha.3` 热升级（API hot-install + 零停机 workspace reload）、`/api/teamharness/sync` 返回 HTTP 200、以及回滚回 `0.1.0` 均成功（插件列表/已安装 `plugin.json` 版本均正确）。
 - `release-manifest.json` 记录 commit 与全部产物 sha256；`releases/alpha/channels.json` 的 `latest=0.1.1-alpha.3`。
 
 ### 5. 自动更新路径（集群内 worker）
