@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "alpha",
-  "updated_at": "2026-12-22T21:01:30Z",
+  "updated_at": "2026-12-22T23:55:00Z",
   "modules": {
     "teamharness": {
       "kind": "plugin",
@@ -59,15 +59,15 @@
           "artifacts": [
             {
               "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
-              "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1"
+              "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
             },
             {
               "name": "teamharness-qwenpaw.zip",
-              "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1"
+              "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
             },
             {
               "name": "teamharness.tar.gz",
-              "sha256": "feb67a0d918c80af718216a0aff110bb6523a7ea70c6e7b705f1d4258ac5c819"
+              "sha256": "3cf6db3257d6eaa5bdfa7cd908aed8a1cedcb45156c3fea886d7b5d755a60591"
             }
           ],
           "requires": {
@@ -75,15 +75,21 @@
             "contracts": "1",
             "tool_schema": "1"
           },
-          "commit": "e29d21e83",
-          "published_at": "2026-12-22T21:01:30Z",
+          "commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+          "published_at": "2026-12-22T23:55:00Z",
           "deprecated": false,
           "harness": {
             "name": "qwenpaw",
-            "revision": "814cc4e7752d4d2acc05073c9165841e452f88df"
+            "revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
           },
           "qwenpaw": {
             "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+          },
+          "release_train": "0.1.1-alpha.3",
+          "republish": {
+            "is_republish": true,
+            "previous_commit": "6dba2827dee98ea3df55fd39aef65622a9cfa9a0",
+            "date": "2026-12-22"
           }
         }
       }
@@ -136,11 +142,11 @@
           "artifacts": [
             {
               "name": "agentteams-matrix-channel-0.1.1-alpha.3.zip",
-              "sha256": "9501636c9a1e5a10168e8d8fc9a17b97551e73dc4df2aa4af3c840574be722b0"
+              "sha256": "f62c4fa951a641ba8c0fc4e20f881c5a585601f8df87e360b3fd2599c569a18f"
             },
             {
               "name": "agentteams-matrix.tar.gz",
-              "sha256": "463970866f7fed16783c62845ea6cf7f7a3e2a9dd1473ec9c0149babc4bab53b"
+              "sha256": "72743fc3f970e93fc886b5cff10b4829dc085a8e180d37b63b3e8ebe329d27cd"
             }
           ],
           "requires": {
@@ -148,15 +154,21 @@
             "contracts": "1",
             "tool_schema": "1"
           },
-          "commit": "e29d21e83",
-          "published_at": "2026-12-22T21:01:30Z",
+          "commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+          "published_at": "2026-12-22T23:55:00Z",
           "deprecated": false,
           "harness": {
             "name": "qwenpaw",
-            "revision": "814cc4e7752d4d2acc05073c9165841e452f88df"
+            "revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
           },
           "qwenpaw": {
             "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+          },
+          "release_train": "0.1.1-alpha.3",
+          "republish": {
+            "is_republish": true,
+            "previous_commit": "6dba2827dee98ea3df55fd39aef65622a9cfa9a0",
+            "date": "2026-12-22"
           }
         }
       },

@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-22T23:55:00Z",
+  "rules": {
+    "alpha": "unmerged PRs only; never main; record branch/PR head commits; no GitHub Release",
+    "beta": "merged main only; no unmerged code; beta cannot become stable directly",
+    "stable": "AgentTeams release tag; rebuilt from the tag; transitional rows must be marked",
+    "immutability": "one version ships once; re-release = bump; republish/transitional need explicit blocks",
+    "local": "0.1.2 is reserved for the TaskForge/service local line (AT 1.3.2); not in Millforge channels"
+  },
+  "releases": [
+    {
+      "train": "0.1.1-alpha.3",
+      "channel": "alpha",
+      "status": "current",
+      "source": {
+        "kind": "unmerged-prs",
+        "base": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+        "integration_commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+        "prs": [
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1520,
+            "head": "8ceb383f41e8908ae9b46d8b8c23361b8b23fb75"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1506,
+            "head": "622416bc456061305b57353b8d21f2e18fe502ff"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1515,
+            "head": "f35ca8d13f8060823708946ce67a21d741d7d237"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1858,
+            "head": "59884f3b5c14551b9c9fe2b8cfd8230050f5da84"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1998,
+            "head": "013ab7bb62acb9dde7f2d81753ef500d6beaa43d"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 2002,
+            "head": "93cc46639aaad08db297ad921aa2f4ef9d92c8d5"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1988,
+            "head": "04d6e1de31bfbd00bf151f34d9a63d0f64007dd6"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 2004,
+            "head": "a473caf33e7a9899734f1b4bd1b1d1f322c822b9"
+          }
+        ],
+        "harness": {
+          "base": "0804d0d4792235bc2a21ea74e0d00b0d31673051",
+          "integration_commit": "3aa2ca06c927a76ea95a57312df92af12ecfb752",
+          "prs": [
+            {
+              "repo": "agentteams-group/agentteams-harness-qwenpaw",
+              "pr": 81,
+              "head": "e0046690ac8abff5ef1342239ba802cb669c908a"
+            },
+            {
+              "repo": "agentteams-group/agentteams-harness-qwenpaw",
+              "pr": 82,
+              "head": "40350d5045c550c2f5179f740a04fcd70d5c04d5"
+            },
+            {
+              "repo": "agentteams-group/agentteams-harness-qwenpaw",
+              "pr": 83,
+              "head": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+            },
+            {
+              "repo": "agentteams-group/agentteams-harness-qwenpaw",
+              "pr": 84,
+              "head": "acbf7139895d622801309070b4c54340731fc439"
+            },
+            {
+              "repo": "agentteams-group/agentteams-harness-qwenpaw",
+              "pr": 86,
+              "head": "aa1f994c2b556e7d6ec7b25a69a07fedb141c1fa"
+            }
+          ]
+        },
+        "local_commits": [
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "commit": "e29d21e838edf442b4311b7425f9004c2a2145e8",
+            "note": "TH-3 room adapter"
+          }
+        ]
+      },
+      "at": {
+        "tag": null,
+        "tag_commit": null,
+        "main_commit": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+        "describe": "v1.3.0-38-g364d60de7"
+      },
+      "modules": {
+        "teamharness": "0.1.1-alpha.3",
+        "agentteams-matrix": "0.1.1-alpha.3"
+      },
+      "adapter": {
+        "qwenpaw": "0.1.0",
+        "qwenpaw_revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+      },
+      "core_commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+      "harness_revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752",
+      "artifacts": [
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
+          "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw.zip",
+          "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness.tar.gz",
+          "sha256": "3cf6db3257d6eaa5bdfa7cd908aed8a1cedcb45156c3fea886d7b5d755a60591"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix-channel-0.1.1-alpha.3.zip",
+          "sha256": "f62c4fa951a641ba8c0fc4e20f881c5a585601f8df87e360b3fd2599c569a18f"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix.tar.gz",
+          "sha256": "72743fc3f970e93fc886b5cff10b4829dc085a8e180d37b63b3e8ebe329d27cd"
+        }
+      ],
+      "channel_index": "releases/alpha/channels.json",
+      "images": {
+        "controller": {
+          "tag": "agentteams-embedded:v1.3.0-alpha3-mx5b-20261222",
+          "digest": "sha256:f4631022583bd7cd3db1b1b5d8e05b7fe84a1b78d21108427c44b0cb1fcd0dc6",
+          "scope": "local-test"
+        },
+        "harness": {
+          "tag": "127.0.0.1:5000/agentteams-harness-qwenpaw:r6-mac-mx5-20261222f",
+          "digest": "sha256:9d90411de77786d3406726c60825e0cf445764528dff67e60b74b05c2907fb15",
+          "scope": "local-test"
+        }
+      },
+      "crd": {
+        "workers": "c6a5ff5bc0fd46e3587daee2b2bd7785f1d84ccda8d7f13aab76c04d083f283f"
+      },
+      "republish": {
+        "is_republish": true,
+        "history_commits": [
+          "a8ec9aa",
+          "7ccf39c",
+          "6dba282"
+        ],
+        "previous": [
+          {
+            "commit": "6dba2827dee98ea3df55fd39aef65622a9cfa9a0",
+            "artifacts": [
+              {
+                "module": "teamharness",
+                "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
+                "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1",
+                "archive": "releases/archive/teamharness/0.1.1-alpha.3-6dba282/teamharness-qwenpaw-0.1.1-alpha.3.zip"
+              },
+              {
+                "module": "teamharness",
+                "name": "teamharness-qwenpaw.zip",
+                "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1",
+                "archive": "releases/archive/teamharness/0.1.1-alpha.3-6dba282/teamharness-qwenpaw.zip"
+              },
+              {
+                "module": "teamharness",
+                "name": "teamharness.tar.gz",
+                "sha256": "feb67a0d918c80af718216a0aff110bb6523a7ea70c6e7b705f1d4258ac5c819",
+                "archive": "releases/archive/teamharness/0.1.1-alpha.3-6dba282/teamharness.tar.gz"
+              },
+              {
+                "module": "agentteams-matrix",
+                "name": "agentteams-matrix-channel-0.1.1-alpha.3.zip",
+                "sha256": "9501636c9a1e5a10168e8d8fc9a17b97551e73dc4df2aa4af3c840574be722b0",
+                "archive": "releases/archive/agentteams-matrix/0.1.1-alpha.3-6dba282/agentteams-matrix-channel-0.1.1-alpha.3.zip"
+              },
+              {
+                "module": "agentteams-matrix",
+                "name": "agentteams-matrix.tar.gz",
+                "sha256": "463970866f7fed16783c62845ea6cf7f7a3e2a9dd1473ec9c0149babc4bab53b",
+                "archive": "releases/archive/agentteams-matrix/0.1.1-alpha.3-6dba282/agentteams-matrix.tar.gz"
+              }
+            ]
+          }
+        ],
+        "reason": "no deployed users; pre-merge alpha preview refresh to include environment-fingerprint PRs #86/#2004 (unmerged) and current alpha stack",
+        "date": "2026-12-22"
+      },
+      "verification": {
+        "status": "pass",
+        "summary": "Mac canary MATCH RC=0 / MISMATCH RC=1; handoff smoke completed; attention tests 124 passed; local test images only (controller mx5b + harness f)"
+      },
+      "published_at": "2026-12-22T23:55:00Z"
+    },
+    {
+      "train": "0.1.0",
+      "channel": "stable",
+      "status": "current-transitional",
+      "source": {
+        "kind": "transitional",
+        "base": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+        "prs": [
+          {
+            "repo": "agentteams-group/agentteams-harness-qwenpaw",
+            "pr": 83,
+            "head": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+          },
+          {
+            "repo": "agentteams-group/agentteams-harness-qwenpaw",
+            "pr": 81,
+            "head": "e0046690ac8abff5ef1342239ba802cb669c908a"
+          },
+          {
+            "repo": "agentscope-ai/AgentTeams",
+            "pr": 1988,
+            "head": "04d6e1de31bfbd00bf151f34d9a63d0f64007dd6"
+          }
+        ],
+        "note": "normal stable must be rebuilt from an AT release tag; v1.3.0 tag predates these PRs"
+      },
+      "at": {
+        "tag": "v1.3.0",
+        "tag_commit": "7b4a2486a52637b8a3800c09c3499d7aa642952c",
+        "main_commit": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+        "describe": "v1.3.0-38-g364d60de7"
+      },
+      "modules": {
+        "teamharness": "0.1.0",
+        "agentteams-matrix": "0.1.0"
+      },
+      "adapter": {
+        "qwenpaw": "0.1.0",
+        "qwenpaw_revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+      },
+      "core_commit": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+      "harness_revision": "f976de808c75110e6e3d5b349d6fbe6e03b58591",
+      "artifacts": [
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw-0.1.0.zip",
+          "sha256": "2ed541e2618c4893d8d37d4d2d3a780bbb9a87213f5d717a5f31bfd83bddb5a6"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw.zip",
+          "sha256": "2ed541e2618c4893d8d37d4d2d3a780bbb9a87213f5d717a5f31bfd83bddb5a6"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness.tar.gz",
+          "sha256": "06ea645e3c8c6239c96f9587dce7501c2b9eac5cc291f040cbfb9da0b25869ac"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix-channel-0.1.0.zip",
+          "sha256": "9b0261e59b84d83d31f9382a797d7e72176d45f300e4859e0b9df98af558d1fe"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix.tar.gz",
+          "sha256": "431971e6dfe902e21312dd7c08955dcd74853426f1fcd9712999dd95bf152a50"
+        }
+      ],
+      "channel_index": "releases/stable/channels.json",
+      "republish": {
+        "is_republish": true,
+        "previous_commit": "58498e178fd8b236c7df68b9e4c66b7e88e30f03",
+        "reason": "no deployed users; stable 0.1.0 refreshed with adapter 0.1.0 + native packaging",
+        "date": "2026-12-22"
+      },
+      "transitional": {
+        "rebuild_from_next_tag": true,
+        "reason": "current 0.1.0 stable is based on main v1.3.0-38 plus unmerged PRs (#83/#81/#1988); rebuild from the next AT tag that includes the merged PRs"
+      },
+      "verification": {
+        "status": "pass",
+        "summary": "Mac 0.1.0 stack + handoff smoke completed; controller #1998/#2002; local build only"
+      }
+    },
+    {
+      "train": "0.1.1-beta.1",
+      "channel": "beta",
+      "status": "legacy",
+      "legacy": true,
+      "source": {
+        "kind": "legacy-release-branch",
+        "release_branch": "release/teamharness-0.1.1-beta.1-20261109",
+        "branch_commit": "9a25eb6a83d57f9d47c9b6140691a8873ce4d912",
+        "main_base": "41ef2358a"
+      },
+      "modules": {
+        "teamharness": "0.1.1-beta.1",
+        "agentteams-matrix": "0.1.1-beta.1"
+      },
+      "core_commit": "9a25eb6a83d57f9d47c9b6140691a8873ce4d912",
+      "artifacts": [
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw-0.1.1-beta.1.zip",
+          "sha256": "a91de88f17204f3abff5eb776a7e5f151a9da42b54eb944d0bc7f31dbe629215"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness-qwenpaw.zip",
+          "sha256": "a91de88f17204f3abff5eb776a7e5f151a9da42b54eb944d0bc7f31dbe629215"
+        },
+        {
+          "module": "teamharness",
+          "name": "teamharness.tar.gz",
+          "sha256": "037be37dfcda46993f2af0700e2cf8c3ef2d9ba522ced7c2224cd5baca8c21a9"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix-channel-0.1.1-beta.1.zip",
+          "sha256": "5e0b2b8c5e2a101d446b62e02e04aceb45bc2a0011936dd68cd1792ad3d8b5c6"
+        },
+        {
+          "module": "agentteams-matrix",
+          "name": "agentteams-matrix.tar.gz",
+          "sha256": "e1da5da3316c6e4182e464255b49fa4edc9c8f430dd3339835c55952586137bc"
+        }
+      ],
+      "channel_index": "releases/beta/channels.json",
+      "note": "legacy beta line (2026-11-09); source branch was not pushed; next beta = 0.1.1-beta.2 from merged main after review"
+    },
+    {
+      "train": "0.1.2",
+      "channel": null,
+      "status": "local-only",
+      "source": {
+        "kind": "local-taskforge",
+        "target_at": "1.3.2"
+      },
+      "modules": {
+        "teamharness": "0.1.2",
+        "agentteams-matrix": "0.1.2"
+      },
+      "artifacts": [],
+      "note": "TaskForge/service local line; locked; not distributed via Millforge; 0.1.2 must not appear in channels"
+    }
+  ]
+}

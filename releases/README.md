@@ -1,3 +1,5 @@
+> **发布映射（2026-12-22）**：固定格式一页清单见 [RELEASE-MAP.md](RELEASE-MAP.md)，机器可读数据见 [release-map.json](release-map.json)，校验/生成 `python3 tools/release_map.py --check --render`。通道规则：alpha=未合并 PR、beta=已合 main、stable=AT release tag；同一版本只发一次、重发=升号，例外须写明 republish/transitional。历史被替换的 alpha.3 产物存于 `releases/archive/`，不参与 channel。
+
 # releases/ — 模块分发镜像（alpha / beta / stable）
 
 本目录是**模块产物的分发镜像**（`teamharness` / `agentteams-matrix` / `qwen-code-bridge` / `taskforge`）。
