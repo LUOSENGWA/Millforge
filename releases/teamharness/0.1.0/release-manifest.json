@@ -1,25 +1,33 @@
 {
   "name": "teamharness",
   "version": "0.1.0",
-  "commit": "46b4aabd3f1030b21db10a7f9c3e1b646a9c9c6c",
+  "commit": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
   "files": 72,
   "artifacts": [
     {
       "name": "teamharness-qwenpaw-0.1.0.zip",
-      "sha256": "eaafdf59bc232908337849a7b59129b2fc0ce67ced3c8bf75adc773b7642bd66"
+      "sha256": "2ed541e2618c4893d8d37d4d2d3a780bbb9a87213f5d717a5f31bfd83bddb5a6"
     },
     {
       "name": "teamharness-qwenpaw.zip",
-      "sha256": "eaafdf59bc232908337849a7b59129b2fc0ce67ced3c8bf75adc773b7642bd66"
+      "sha256": "2ed541e2618c4893d8d37d4d2d3a780bbb9a87213f5d717a5f31bfd83bddb5a6"
     },
     {
       "name": "teamharness.tar.gz",
-      "sha256": "a5864347ca2900c50fe2b111123862c258e22e1e1002bf7a04e2b54baa137e21"
+      "sha256": "06ea645e3c8c6239c96f9587dce7501c2b9eac5cc291f040cbfb9da0b25869ac"
     }
   ],
   "requires": {
     "agentteams": ">=1.2.6",
     "contracts": "1",
     "tool_schema": "1"
+  },
+  "agentteams": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+  "harness": {
+    "name": "qwenpaw",
+    "revision": "f976de808c75110e6e3d5b349d6fbe6e03b58591"
+  },
+  "qwenpaw": {
+    "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
   }
 }

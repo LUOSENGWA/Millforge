@@ -1,21 +1,29 @@
 {
   "name": "agentteams-matrix",
   "version": "0.1.0",
-  "commit": "46b4aabd3f1030b21db10a7f9c3e1b646a9c9c6c",
+  "commit": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
   "files": 24,
   "artifacts": [
     {
       "name": "agentteams-matrix-channel-0.1.0.zip",
-      "sha256": "8ce76d57a71d41d6ec6b5eb06b94c898c2cba70a930960309391292609f9ecc0"
+      "sha256": "9b0261e59b84d83d31f9382a797d7e72176d45f300e4859e0b9df98af558d1fe"
     },
     {
       "name": "agentteams-matrix.tar.gz",
-      "sha256": "5a4aaa749e2ee9f646a0aece2bb9735ef946dce5892e3b5fdb421397c7f53038"
+      "sha256": "431971e6dfe902e21312dd7c08955dcd74853426f1fcd9712999dd95bf152a50"
     }
   ],
   "requires": {
     "agentteams": ">=1.2.6",
     "contracts": "1",
     "tool_schema": "1"
+  },
+  "agentteams": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+  "harness": {
+    "name": "qwenpaw",
+    "revision": "f976de808c75110e6e3d5b349d6fbe6e03b58591"
+  },
+  "qwenpaw": {
+    "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
   }
 }
