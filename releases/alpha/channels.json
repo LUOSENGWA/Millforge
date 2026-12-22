@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "channel": "alpha",
-  "updated_at": "2026-12-22T20:47:50Z",
+  "updated_at": "2026-12-22T21:01:30Z",
   "modules": {
     "teamharness": {
       "kind": "plugin",
@@ -59,15 +59,15 @@
           "artifacts": [
             {
               "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
-              "sha256": "33a06b8ad816250cbac40033809d626f0bcc671e6723112f0e06809e52581962"
+              "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1"
             },
             {
               "name": "teamharness-qwenpaw.zip",
-              "sha256": "33a06b8ad816250cbac40033809d626f0bcc671e6723112f0e06809e52581962"
+              "sha256": "e13685d6f3d6648ef22f2639c675e8e60244b3e04494a83d41e57276ab442af1"
             },
             {
               "name": "teamharness.tar.gz",
-              "sha256": "a941c37a405c15d6a971a61427c6e7faa60327a4368c5cdd460f52ba4d161080"
+              "sha256": "feb67a0d918c80af718216a0aff110bb6523a7ea70c6e7b705f1d4258ac5c819"
             }
           ],
           "requires": {
@@ -75,8 +75,8 @@
             "contracts": "1",
             "tool_schema": "1"
           },
-          "commit": "9835992ac",
-          "published_at": "2026-12-22T20:47:50Z",
+          "commit": "e29d21e83",
+          "published_at": "2026-12-22T21:01:30Z",
           "deprecated": false,
           "harness": {
             "name": "qwenpaw",
@@ -136,11 +136,11 @@
           "artifacts": [
             {
               "name": "agentteams-matrix-channel-0.1.1-alpha.3.zip",
-              "sha256": "a60beb9ccdff7155f82ca570ec7924f8a6cce262fffdb608d422a8d94927731a"
+              "sha256": "9501636c9a1e5a10168e8d8fc9a17b97551e73dc4df2aa4af3c840574be722b0"
             },
             {
               "name": "agentteams-matrix.tar.gz",
-              "sha256": "a13b3e3ebc31d104ff3aa922fd97bd7d2ac0349433af440323bb0dc5a3d6712b"
+              "sha256": "463970866f7fed16783c62845ea6cf7f7a3e2a9dd1473ec9c0149babc4bab53b"
             }
           ],
           "requires": {
@@ -148,8 +148,8 @@
             "contracts": "1",
             "tool_schema": "1"
           },
-          "commit": "9835992ac",
-          "published_at": "2026-12-22T20:47:50Z",
+          "commit": "e29d21e83",
+          "published_at": "2026-12-22T21:01:30Z",
           "deprecated": false,
           "harness": {
             "name": "qwenpaw",
