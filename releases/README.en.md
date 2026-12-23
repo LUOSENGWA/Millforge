@@ -4,6 +4,8 @@ This directory mirrors **module artifacts** (`teamharness` / `agentteams-matrix`
 
 **Current beta staging (2026-11-04):** `teamharness` 0.1.0 (`teamharness-qwenpaw-0.1.0.zip` / `teamharness.tar.gz`) and `agentteams-matrix` 0.1.0 (`agentteams-matrix-channel-0.1.0.zip` / `agentteams-matrix.tar.gz`); the entries live in `releases/beta/channels.json` and record `pluginId=agentteams-matrix-channel`.
 
+**Current alpha (2026-12-23):** `teamharness` and `agentteams-matrix` are `0.1.1-alpha.3`; the current preview refresh is `e211224` (AT main `89d01b83d` + rebased unmerged PRs + Harness `60d6268`). Previous alpha.3 artifacts (`0b61426`, `6dba282`) are archived under `releases/archive/`. See [RELEASE-MAP.md](RELEASE-MAP.md) for the authoritative version map, republish/transitional exceptions and hashes.
+
 It is not a build directory: artifacts are built by the upstream repository (AgentTeams release workflow); this directory only carries downloadable copies and indexes. **There is no automatic sync**; indexes are committed by the release/manual process, and the front-end checks updates per selected channel.
 
 > Why repository content instead of GitHub Releases only: ordinary git mirrors (including GitCode, which does not mirror releases) sync repository content. Keeping artifacts here gives GitHub and GitCode the same `raw` URLs.

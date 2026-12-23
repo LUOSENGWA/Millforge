@@ -4,13 +4,13 @@
 
 本目录是**模块产物的分发镜像**（`teamharness` / `agentteams-matrix` / `qwen-code-bridge` / `taskforge`）。
 
-**stable 暂存（2026-11-08）**：`teamharness` 与 `agentteams-matrix` 均为 0.1.0，产物来自 AgentTeams **v1.2.6 tag `9301e533e`**（stable 已重建），条目在 `releases/stable/channels.json`。
+**stable（当前 0.1.0，过渡例外，2026-12-23）**：`teamharness` 与 `agentteams-matrix` 均为 0.1.0；当前发布 `42aba1a` 基于 main `364d60de7`（v1.3.0-38）+ 未合并 PR（#83/#81/#1988），不是从 AT tag 重建的正式 stable；待含合并 PR 的下一个 AT tag 重建（见 [RELEASE-MAP.md](RELEASE-MAP.md) 的 transitional 行）。历史 stable 曾来自 AT v1.2.6 tag `9301e533e`，条目在 `releases/stable/channels.json`。
 
-**当前 beta（2026-11-09）：`teamharness` / `agentteams-matrix` 均为 `0.1.1-beta.1`** —— 来自上游 main `41ef2358a` + 版本 bump（release 分支 `9a25eb6a8`），包含上游 #1512 与 #1557；产物在 `releases/teamharness/0.1.1-beta.1/`、`releases/agentteams-matrix/0.1.1-beta.1/`，条目在 `releases/beta/channels.json`（`pluginId=agentteams-matrix-channel`，含 `requires`/`commit`/`published_at`/`deprecated`）。上一版 `0.1.0` 保留作回滚点；stable 仍为 `0.1.0`。
+**legacy beta（2026-11-09）：`teamharness` / `agentteams-matrix` 均为 `0.1.1-beta.1`** —— 来自上游 main `41ef2358a` + 版本 bump（release 分支 `9a25eb6a8`），包含上游 #1512 与 #1557；产物在 `releases/teamharness/0.1.1-beta.1/`、`releases/agentteams-matrix/0.1.1-beta.1/`，条目在 `releases/beta/channels.json`（`pluginId=agentteams-matrix-channel`，含 `requires`/`commit`/`published_at`/`deprecated`）。上一版 `0.1.0` 保留作回滚点；stable 仍为 `0.1.0`。
 
 **stable 新增（2026-11-08）：`qwenpaw-qwencode-bridge` 0.3.0** —— 来自上游 `agentscope-ai/AgentTeams#1411` 合并提交 `c31dc45df`（`plugins/qwen-code-bridge`），**版本取上游清单 0.3.0，不做发布侧篡改**。产物 `qwenpaw-qwencode-bridge-0.3.0.zip`（34 文件，根 `qwen-code-bridge/`，已排除 tests/pycache/web-shell-dist），`pluginId=qwen-code-bridge`，模块文档见 `releases/qwenpaw-qwencode-bridge/README.md`。alpha/beta 通道已开同模块（`latest: null`），后续版本直接落位即可。
 
-**当前 alpha 暂存（2026-11-08）**：`teamharness` 与 `agentteams-matrix` 均为 `0.1.1-alpha.2`（`teamharness-qwenpaw-0.1.1-alpha.2.zip` / `teamharness.tar.gz`；`agentteams-matrix-channel-0.1.1-alpha.2.zip` / `agentteams-matrix.tar.gz`），条目在 `releases/alpha/channels.json`（`kind=bundle` + `pluginId=agentteams-matrix-channel`，`requires` / `commit` / `published_at` / `deprecated` 齐备）。
+**当前 alpha（2026-12-23）**：`teamharness` 与 `agentteams-matrix` 均为 `0.1.1-alpha.3`，产物位于 `releases/teamharness/0.1.1-alpha.3/` 与 `releases/agentteams-matrix/0.1.1-alpha.3/`，条目在 `releases/alpha/channels.json`；当前预览刷新 `e211224` = 新 main `89d01b83d` + rebase 后未合 PR + Harness `60d6268`，旧 `0b61426`/`6dba282` 产物归档于 `releases/archive/`。**以 [RELEASE-MAP.md](RELEASE-MAP.md) 为准**（版本映射、republish/transitional 例外与完整 sha256）。
 
 它不是构建目录：产物由上游仓库（AgentTeams 的发布 workflow）构建，本目录只承载**可下载的副本 + 索引**。**不做自动同步**；索引由发布操作/人工提交，前端按 channel 检查更新。
 
