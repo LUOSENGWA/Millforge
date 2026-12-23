@@ -1,0 +1,43 @@
+{
+  "name": "agentteams-matrix",
+  "version": "0.1.1-alpha.3",
+  "commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+  "agentteams": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+  "files": 24,
+  "artifacts": [
+    {
+      "name": "agentteams-matrix-channel-0.1.1-alpha.3.zip",
+      "sha256": "f62c4fa951a641ba8c0fc4e20f881c5a585601f8df87e360b3fd2599c569a18f"
+    },
+    {
+      "name": "agentteams-matrix.tar.gz",
+      "sha256": "72743fc3f970e93fc886b5cff10b4829dc085a8e180d37b63b3e8ebe329d27cd"
+    }
+  ],
+  "requires": {
+    "agentteams": ">=1.2.6",
+    "contracts": "1",
+    "tool_schema": "1"
+  },
+  "harness": {
+    "name": "qwenpaw",
+    "revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
+  },
+  "qwenpaw": {
+    "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+  },
+  "channel": "alpha",
+  "release_train": "0.1.1-alpha.3",
+  "source": {
+    "kind": "unmerged-prs",
+    "base": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+    "integration_commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+    "harness_revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
+  },
+  "republish": {
+    "is_republish": true,
+    "of": "0.1.1-alpha.3",
+    "previous_commit": "6dba2827dee98ea3df55fd39aef65622a9cfa9a0",
+    "date": "2026-12-22"
+  }
+}

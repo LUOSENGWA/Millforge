@@ -1,0 +1,2 @@
+f62c4fa951a641ba8c0fc4e20f881c5a585601f8df87e360b3fd2599c569a18f  agentteams-matrix-channel-0.1.1-alpha.3.zip
+72743fc3f970e93fc886b5cff10b4829dc085a8e180d37b63b3e8ebe329d27cd  agentteams-matrix.tar.gz

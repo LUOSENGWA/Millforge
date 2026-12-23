@@ -1,0 +1,47 @@
+{
+  "name": "teamharness",
+  "version": "0.1.1-alpha.3",
+  "commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+  "agentteams": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+  "files": 75,
+  "artifacts": [
+    {
+      "name": "teamharness-qwenpaw-0.1.1-alpha.3.zip",
+      "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
+    },
+    {
+      "name": "teamharness-qwenpaw.zip",
+      "sha256": "12b06f1a885a48d8b57a439bfc5f76f8904b458e588875e806b203a582d4801a"
+    },
+    {
+      "name": "teamharness.tar.gz",
+      "sha256": "3cf6db3257d6eaa5bdfa7cd908aed8a1cedcb45156c3fea886d7b5d755a60591"
+    }
+  ],
+  "requires": {
+    "agentteams": ">=1.2.6",
+    "contracts": "1",
+    "tool_schema": "1"
+  },
+  "harness": {
+    "name": "qwenpaw",
+    "revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
+  },
+  "qwenpaw": {
+    "revision": "f1ee2207b036fe8fbb63a3e568b12f9ab61a9721"
+  },
+  "channel": "alpha",
+  "release_train": "0.1.1-alpha.3",
+  "source": {
+    "kind": "unmerged-prs",
+    "base": "364d60de7fb0b1720fd5837dd79095ec1fc75645",
+    "integration_commit": "84c6a467af10a329245827089f1f4d512e7c5a5e",
+    "harness_revision": "3aa2ca06c927a76ea95a57312df92af12ecfb752"
+  },
+  "republish": {
+    "is_republish": true,
+    "of": "0.1.1-alpha.3",
+    "previous_commit": "6dba2827dee98ea3df55fd39aef65622a9cfa9a0",
+    "date": "2026-12-22"
+  }
+}
